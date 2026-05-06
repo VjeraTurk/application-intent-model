@@ -1,0 +1,52 @@
+AIM: aim.app#schema@2.2
+
+SCHEMA Session {
+  SUMMARY: "An active authoring session between a client and the server."
+
+  FIELDS {
+    - token: string "Unique session identifier issued by the server on the first
+       request. Absent before the first message is sent."
+    - messages: Message[] "Ordered list of chat messages in the session."
+    - drafts: Draft[] "List of .intent file drafts produced or revised in the
+       session. One entry per distinct file name."
+    - activeDraftIndex: number "Zero-based index of the draft currently shown
+       in the editor. -1 when no draft exists yet."
+  }
+}
+
+SCHEMA Message {
+  SUMMARY: "A single turn in the chat history."
+
+  FIELDS {
+    - role: "user" | "assistant" "Origin of the message."
+    - content: string "Text content of the message."
+    - producesDraft: boolean "True when this assistant message produced or
+       revised a draft. Controls visual distinction in the chat panel."
+  }
+}
+
+SCHEMA Draft {
+  SUMMARY: "A .intent file being authored or revised within the session."
+
+  FIELDS {
+    - filename: string "The .intent file name, e.g. aim.auth.intent."
+    - content: string "Full text content of the .intent file as last produced
+       by the chat or edited directly by the client."
+    - lastChatContent: string "Content as last produced by the chat agent.
+       Used to compute the divergence indicator."
+    - isModified: boolean "True when content differs from lastChatContent."
+    - images: GeneratedImage[] "UI mockup images generated for this draft.
+       Empty until the client requests image generation."
+    - generatingImages: boolean "True while an image generation request is
+       in flight for this draft."
+  }
+}
+
+SCHEMA GeneratedImage {
+  SUMMARY: "A single AI-generated UI mockup image associated with a draft."
+
+  FIELDS {
+    - label: string "Human-readable label for the image, e.g. 'Main View'."
+    - svg: string "Full SVG markup for the mockup image."
+  }
+}

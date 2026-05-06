@@ -1,0 +1,93 @@
+AIM: aim.app#flow@2.2
+
+FLOW InitiateSession {
+  SUMMARY: "Client opens the application and generates the first .intent draft."
+
+  STEPS {
+    1. "Client opens the application in a browser. Both panels render; the
+       editor panel is empty and no tab exists."
+    2. "Client types a plain-language description of a component and submits."
+    3. "The request is sent without a session token."
+    4. "The server generates the draft and returns it together with a session
+       token."
+    5. "The client stores the token for all subsequent requests in the session."
+    6. "The draft appears in the editor as the first tab. The chat panel shows
+       the assistant response with a visual draft indicator."
+  }
+}
+
+FLOW ReviseIntent {
+  SUMMARY: "Client requests a revision to the current draft through chat."
+
+  STEPS {
+    1. "Client types a revision request and submits."
+    2. "The request is sent with the current session token."
+    3. "The server applies the revision on top of the confirmed requirements,
+       preserving previously confirmed items unless explicitly removed."
+    4. "The updated draft replaces the editor content for the active tab."
+    5. "If a divergence indicator was active it clears because editor content
+       now matches the latest chat-generated draft."
+  }
+}
+
+FLOW DirectEdit {
+  SUMMARY: "Client edits the .intent file content directly in the editor."
+
+  STEPS {
+    1. "Client modifies content in the editor."
+    2. "The edited content becomes the working draft immediately on change."
+    3. "A divergence indicator appears on the active tab."
+    4. "If the client subsequently submits a chat revision, the revision is
+       applied on top of the current editor content, not the last chat draft."
+    5. "The divergence indicator clears once the editor content matches a
+       newly produced chat draft."
+  }
+}
+
+FLOW SwitchDraftTab {
+  SUMMARY: "Client switches between multiple .intent files in the editor."
+
+  STEPS {
+    1. "Session has produced more than one distinct .intent file."
+    2. "Client clicks a tab in the editor panel."
+    3. "The editor displays the content of the selected draft."
+    4. "The divergence indicator state reflects the selected draft, not the
+       previously visible one."
+  }
+}
+
+FLOW GenerateUIImages {
+  SUMMARY: "Client requests AI-generated UI mockup images for the active
+  .intent draft."
+
+  STEPS {
+    1. "Client clicks the 'Generate UI Images' button in the editor panel."
+    2. "The request is sent with the current session token and the full
+       content of the active .intent file."
+    3. "The server forwards the intent content to the AI designer agent,
+       which produces one or more UI mockup images based on the INTENT,
+       VIEW, and SCHEMA facets present in the file."
+    4. "The server returns the generated images to the client."
+    5. "The images are displayed in a strip below the editor, scoped to the
+       active draft tab."
+    6. "If no VIEW or SCHEMA facets are present the designer agent infers
+       layout and components from the INTENT and REQUIREMENTS blocks."
+  }
+}
+
+FLOW DownloadDraft {
+  SUMMARY: "Client downloads all generated data for the active draft as a
+  single zip file."
+
+  STEPS {
+    1. "Client clicks the 'Download' button in the editor toolbar."
+    2. "The client sends the current .intent file content and all generated
+       images to the server with the session token."
+    3. "The server packages the .intent file as a text file and each
+       generated image as an SVG file into a zip archive."
+    4. "The server returns the zip file to the client."
+    5. "The browser saves the zip to the client's device immediately,
+       without requiring a format selection step."
+    6. "No project workspace is required for the download to succeed."
+  }
+}

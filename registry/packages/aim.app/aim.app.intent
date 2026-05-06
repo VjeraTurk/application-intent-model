@@ -1,0 +1,110 @@
+AIM: aim.app#intent@2.2
+
+INCLUDES {
+  view: "aim.app.view.intent"
+  flow: "aim.app.flow.intent"
+  schema: "aim.app.schema.intent"
+}
+
+INTENT {
+  SUMMARY: "A browser-based application for authoring AIM v2.2 intent files.
+  The client presents a two-panel interface — conversational chat on the left
+  and a live structured editor on the right — backed by a Node.js service that
+  drives draft generation, revision, and UI image generation through Claude.
+  All operations are anonymous and session-scoped; no project workspace or
+  authentication is required."
+
+  REQUIREMENTS {
+    - "The application runs in the browser without requiring authentication."
+    - "The client opens an authoring session anonymously on first interaction.
+       The server issues a session token on the first request and the client
+       reuses it for all subsequent requests in the same session."
+    - "Sessions do not expire and there is no limit on concurrent sessions."
+    - "A session token issued to one client cannot access or modify another
+       client's session."
+    - "Client can describe a component in plain language and receive a
+       structured first-draft .intent file conforming to AIM v2.2. The
+       generated draft includes at minimum INTENT, SUMMARY, and REQUIREMENTS."
+    - "Client can request revisions within the same session with no turn
+       limit. Revisions preserve previously confirmed requirements unless
+       explicitly removed."
+    - "Draft generation, revision, image generation, and download do not
+       require a project workspace to exist."
+    - "The layout presents a resizable two-panel view: chat on the left,
+       .intent file editor on the right. Both panels are visible
+       simultaneously with no collapsed or hidden default state."
+    - "A draggable divider between the panels allows the client to resize
+       either panel."
+    - "The chat panel displays the full message history for the current
+       session and its content is selectable."
+    - "Each assistant response that produces or revises a draft is visually
+       distinguished from plain conversational responses."
+    - "The editor panel is empty before the first draft is generated."
+    - "Each distinct .intent file generated in the session gets its own tab
+       in the editor. If the chat produces a second file with a different
+       filename, a second tab is created; both tabs remain accessible for
+       the lifetime of the session."
+    - "Clicking a tab makes that draft active; the editor and image strip
+       reflect the selected draft, not the previously visible one."
+    - "The editor content of the active tab updates live whenever the chat
+       produces a new or revised draft for that file."
+    - "When the current editor content differs from the last chat-generated
+       draft an indicator is shown on the active tab."
+    - "The client can edit .intent file content directly in the editor;
+       direct edits are treated as the working draft immediately upon change."
+    - "When a chat revision follows a direct edit the revision is applied on
+       top of the current editor content. When a direct edit follows a chat
+       revision the direct edit overwrites the affected portion of the file."
+    - "Client can request AI-generated SVG UI mockup images for the active
+       draft. The designer agent returns one or more labelled images based on
+       the INTENT, VIEW, and SCHEMA facets present."
+    - "Generated images are displayed in a strip below the editor, scoped to
+       the active draft tab. Each image is clickable and opens a full-size
+       lightbox viewer."
+    - "Generated images are scoped to the session token and not accessible
+       to other sessions."
+    - "Clicking 'Download' packages the current .intent file and all
+       generated images into a single zip archive and saves it to the
+       client's device. No format selection step is required."
+    - "The zip always contains the .intent file as a text file. Each
+       generated image is included as an individual SVG file under an
+       images/ directory."
+  }
+
+  TESTS {
+    - "The application loads and renders both panels without authentication."
+    - "A session opened with a plain-language description produces a
+       non-empty .intent draft that passes AIM v2.2 structural validation."
+    - "The server returns a session token on the first request and reuses it
+       for all subsequent requests in the same session."
+    - "A revision request updates the draft and preserves previously
+       confirmed requirements."
+    - "A session token issued to one client returns an error when used by
+       another client."
+    - "Draft generation succeeds without a project workspace existing."
+    - "The editor panel is empty before the first draft is generated; a tab
+       appears after the first draft is generated."
+    - "When the chat produces a second .intent file with a different filename
+       a second tab appears; both drafts remain independently accessible."
+    - "Clicking a non-active tab switches the editor and image strip to that
+       draft without affecting the other draft's content."
+    - "Editing directly in the editor marks the active tab with a divergence
+       indicator; the indicator clears when editor content matches the last
+       chat-generated draft."
+    - "A chat revision applied after a direct edit operates on the current
+       editor content, not the last chat-generated draft."
+    - "Dragging the panel divider resizes both panels proportionally."
+    - "The full chat session history is scrollable and its text is selectable."
+    - "Requesting image generation on a non-empty draft produces at least one
+       SVG mockup displayed in the image strip."
+    - "Clicking a mockup thumbnail opens the lightbox; clicking outside or
+       the close button dismisses it."
+    - "Generated images are scoped to the session token and are not
+       accessible to other sessions."
+    - "Clicking 'Download' on a draft without images produces a zip
+       containing only the .intent file."
+    - "Clicking 'Download' on a draft with generated images produces a zip
+       containing the .intent file and all images as SVG files under
+       images/."
+  }
+}

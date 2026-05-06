@@ -1,0 +1,98 @@
+AIM: aim.app#view@2.2
+
+VIEW AIMAuthorLayout {
+  SUMMARY: "Two-panel left/right layout. Left panel is a conversational chat
+  interface. Right panel is a tabbed .intent file editor. Both panels are
+  peers and visible simultaneously. The client can drag the divider to
+  resize either panel."
+
+  DISPLAY {
+    - "Left panel renders the chat interface."
+    - "Right panel renders the tabbed intent editor."
+    - "Both panels are visible simultaneously with no collapsed or hidden
+       default state."
+    - "Panel split is horizontal with left and right panes as peers."
+    - "A draggable divider between the panels allows the client to resize
+       either panel."
+  }
+
+  ACTIONS {
+    - "Client can drag the divider to resize the left and right panels."
+  }
+}
+
+VIEW AIMAuthorChat {
+  SUMMARY: "Conversational input area where the client describes components,
+  requests generation, and requests revisions. Chat is the primary driver
+  of draft mutations alongside direct editor edits."
+
+  DISPLAY {
+    - "Chat displays the full message history for the current session."
+    - "Each assistant response that produces or revises a draft is visually
+       distinguished from plain conversational responses."
+    - "A text input is always visible at the bottom of the chat panel."
+  }
+
+  ACTIONS {
+    - "Client can type a plain-language description and submit it to
+       initiate draft generation."
+    - "Client can type a revision request and submit it to update the
+       current draft."
+    - "Client can scroll through the full session history."
+    - "Client can copy the text content of any message in the chat
+       history to the clipboard."
+  }
+}
+
+VIEW AIMAuthorEditor {
+  SUMMARY: "Tabbed single-file editor displaying the current .intent draft.
+  The editor is empty before the first draft is generated. Once drafts exist,
+  each .intent file in the session occupies one tab. The editor updates live
+  as the chat produces or revises drafts. The client can also edit directly.
+  Last write wins. An indicator marks when editor content differs from the
+  last chat-generated draft. A single Download button packages everything
+  — the .intent text file and all generated images — into one zip."
+
+  DISPLAY {
+    - "Editor panel is empty before the first draft is generated."
+    - "Once the first draft is generated a tab appears for that .intent file."
+    - "Each .intent file generated in the session occupies exactly one tab."
+    - "The active tab reflects the most recently generated or selected file."
+    - "The editor content updates live whenever the chat produces a new or
+       revised draft."
+    - "The editor renders .intent syntax with appropriate text formatting."
+    - "When the current editor content differs from the last chat-generated
+       draft for that file, an indicator is shown on the active tab."
+    - "The indicator is cleared when the editor content matches the last
+       chat-generated draft."
+    - "A 'Generate UI Images' button is shown in the editor toolbar next to
+       the download control, enabled whenever a draft exists."
+    - "While image generation is in progress a loading indicator is shown
+       on the button."
+    - "Generated images are displayed in an image strip below the editor
+       for the active tab; the strip is hidden when no images exist for
+       that tab."
+    - "A single 'Download' button is shown in the toolbar whenever a draft
+       exists. Clicking it immediately triggers a zip download; no format
+       selection menu is shown."
+    - "The zip contains the .intent file as a text file and every generated
+       image as an individual SVG file. If no images have been generated,
+       the zip contains only the .intent file."
+  }
+
+  ACTIONS {
+    - "Client can select a tab to switch the visible .intent file."
+    - "Client can edit the file content directly in the editor."
+    - "Direct edits are treated as the working draft immediately upon change."
+    - "When a chat revision follows a direct edit, the revision is applied
+       on top of the current editor content."
+    - "When a direct edit follows a chat revision, the direct edit overwrites
+       the affected portion of the file."
+    - "Client clicks 'Download' to receive a zip file containing the current
+       .intent file content and all generated images for that draft."
+    - "Client can click 'Generate UI Images' to send the active draft to the
+       AI designer agent and receive UI mockup images."
+    - "Client can click a generated image to view it at full size in the
+       image viewer."
+  }
+}
