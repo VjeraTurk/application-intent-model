@@ -82,6 +82,17 @@
       "name": "funny.chess",
       "version": "2.2",
       "entry": "registry/packages/chess/funny.chess.intent"
+    },
+    {
+      "name": "aim.app",
+      "version": "2.2",
+      "entry": "registry/packages/aim.app",
+      "files": [
+        "registry/packages/aim.app/aim.app.flow.intent",
+        "registry/packages/aim.app/aim.app.intent",
+        "registry/packages/aim.app/aim.app.schema.intent",
+        "registry/packages/aim.app/aim.app.view.intent"
+      ]
     }
   ]
 }
