@@ -63,12 +63,12 @@ INTENT {
        lightbox viewer."
     - "Generated images are scoped to the session token and not accessible
        to other sessions."
-    - "Clicking 'Download' packages the current .intent file and all
-       generated images into a single zip archive and saves it to the
+    - "Clicking 'Download' packages all .intent files in the session and
+       all generated images into a single zip archive and saves it to the
        client's device. No format selection step is required."
-    - "The zip always contains the .intent file as a text file. Each
-       generated image is included as an individual SVG file under an
-       images/ directory."
+    - "The zip always contains all .intent files in the session as text
+       files. Each generated image is included as an individual SVG file
+       under an images/ directory."
   }
 
   TESTS {
@@ -101,10 +101,10 @@ INTENT {
        the close button dismisses it."
     - "Generated images are scoped to the session token and are not
        accessible to other sessions."
-    - "Clicking 'Download' on a draft without images produces a zip
-       containing only the .intent file."
-    - "Clicking 'Download' on a draft with generated images produces a zip
-       containing the .intent file and all images as SVG files under
-       images/."
+    - "Clicking 'Download' when no images have been generated produces a zip
+       containing all .intent files in the session."
+    - "Clicking 'Download' when images have been generated produces a zip
+       containing all .intent files in the session and all images across
+       all drafts as SVG files under images/."
   }
 }

@@ -76,15 +76,15 @@ FLOW GenerateUIImages {
 }
 
 FLOW DownloadDraft {
-  SUMMARY: "Client downloads all generated data for the active draft as a
-  single zip file."
+  SUMMARY: "Client downloads all .intent files in the session and all
+  generated images as a single zip file."
 
   STEPS {
     1. "Client clicks the 'Download' button in the editor toolbar."
-    2. "The client sends the current .intent file content and all generated
-       images to the server with the session token."
-    3. "The server packages the .intent file as a text file and each
-       generated image as an SVG file into a zip archive."
+    2. "The client sends all .intent file contents and all generated images
+       from the session to the server with the session token."
+    3. "The server packages all .intent files as text files and all
+       generated images as SVG files into a zip archive."
     4. "The server returns the zip file to the client."
     5. "The browser saves the zip to the client's device immediately,
        without requiring a format selection step."

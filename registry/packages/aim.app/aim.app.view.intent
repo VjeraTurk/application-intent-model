@@ -51,7 +51,7 @@ VIEW AIMAuthorEditor {
   as the chat produces or revises drafts. The client can also edit directly.
   Last write wins. An indicator marks when editor content differs from the
   last chat-generated draft. A single Download button packages everything
-  — the .intent text file and all generated images — into one zip."
+  — all .intent files in the session and all generated images — into one zip."
 
   DISPLAY {
     - "Editor panel is empty before the first draft is generated."
@@ -75,9 +75,9 @@ VIEW AIMAuthorEditor {
     - "A single 'Download' button is shown in the toolbar whenever a draft
        exists. Clicking it immediately triggers a zip download; no format
        selection menu is shown."
-    - "The zip contains the .intent file as a text file and every generated
-       image as an individual SVG file. If no images have been generated,
-       the zip contains only the .intent file."
+    - "The zip contains all .intent files in the session as text files and
+       every generated image as an individual SVG file. If no images have
+       been generated, the zip contains only the .intent files."
   }
 
   ACTIONS {
@@ -88,8 +88,8 @@ VIEW AIMAuthorEditor {
        on top of the current editor content."
     - "When a direct edit follows a chat revision, the direct edit overwrites
        the affected portion of the file."
-    - "Client clicks 'Download' to receive a zip file containing the current
-       .intent file content and all generated images for that draft."
+    - "Client clicks 'Download' to receive a zip file containing all .intent
+       files in the session and all generated images across all drafts."
     - "Client can click 'Generate UI Images' to send the active draft to the
        AI designer agent and receive UI mockup images."
     - "Client can click a generated image to view it at full size in the
